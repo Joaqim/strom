@@ -2,7 +2,12 @@
 
 Working note recording the approved design direction for games whose bytes never enter the nix store.
 Date: 2026-11-15.
-Status: implemented on develop — lib mode 7304400 (`lib/mk-game.nix`, `lib/data-materializer.sh`, android guard), infamous switch 54863a5, closure check d47220c; verification ladder pending.
+Status: implemented on develop — lib mode 7304400 (`lib/mk-game.nix`, `lib/data-materializer.sh`, android guard), infamous switch 54863a5, closure check d47220c; agent-runnable verification ladder passed 2026-12-01 on develop eca46ca, GE-Proton11-1 (`pkgs/proton.nix` version via `nix eval`), infamous-second-son wrapper 1vxpx6ih.
+Static: the dataArchive games (infamous-second-son, south-of-midnight, bodycam) evaluate, carry `cids = [ ]`, and their `androidPayloads` throw the not-yet-supported message.
+Closure: `nix build .#checks.x86_64-linux.data-archive-closure` passes, and the real infamous wrapper closure (670 paths, 7.57 GB, largest single path the 1.50 GB Proton tool) holds no game-named path, while its launcher references `.strom-data/77efec36e966`.
+Boot: a headless launch (`GAMESCOPE_ARGS="--backend headless"`, `STROM_AGENT_DEBUG=1`, audio sockets pointed at nonexistent paths) on the existing state logged "already materialized; fetch skipped" and the sidecar frames show the issn launcher stable, reading the dump as CUSA00004 version 01.07; SIGTERM to the process group tore it down with nothing left running.
+Self-heal: the same launch against an empty scratch `STROM_STATE_HOME` resolved the static archive, verified the sha256, extracted, and renamed into place in 128 s (no `.partial-*` left behind), producing a tree identical to the existing copy by type, size, and path (45,092 entries), then booted to the same launcher with the preRun-seeded settings; on that fresh prefix the launcher's only `drive_c` write outside stock wine dirs is the relocated `AppData/Roaming/issn-launcher`.
+The operator rungs (playthrough, save-across-relaunch) were recorded by stage marker 28ada8f on 2026-11-15 and were not re-run here.
 
 ## Problem
 
