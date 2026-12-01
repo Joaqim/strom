@@ -51,9 +51,10 @@ self.lib.mkGame { inherit lib pkgs; } {
   executable = "Crow Country.exe";
 
   # Unity LocalLow tree (PCGamingWiki): AppData/LocalLow/SFB Games/Crow Country
-  # holds the save data; the in-game config lives in the wine registry under
-  # SOFTWARE\SFB Games\Crow Country (user.reg), not a flat file.
+  # holds the save data; the in-game config is Unity PlayerPrefs in the
+  # registry.
   saveLocations = [ "AppData/LocalLow/SFB Games/Crow Country" ];
+  registryLocations = [ "Software\\SFB Games\\Crow Country" ];
 
   gamescope = {
     output-width = 1920;
