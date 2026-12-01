@@ -84,6 +84,14 @@
           bodycam-onlinefix = nixpkgs.legacyPackages.x86_64-linux.callPackage ./test/bodycam-onlinefix.nix {
             game = self.modules.x86_64-linux.bodycam;
           };
+          # registryLocations save/restore round trip on synthetic
+          # user.reg files (no wine), plus its mkGame wiring.
+          registry-locations = nixpkgs.legacyPackages.x86_64-linux.callPackage ./test/registry-locations.nix {
+            mkGame = self.lib.mkGame {
+              lib = nixpkgs.lib;
+              pkgs = nixpkgs.legacyPackages.x86_64-linux;
+            };
+          };
         }
       );
 

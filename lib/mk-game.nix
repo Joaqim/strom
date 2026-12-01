@@ -124,13 +124,33 @@ let
       # forces the src/dataArchive exclusivity check, so a game that
       # sets both (or neither) fails with one clear error at wrapper
       # evaluation instead of a deep one from the store machinery.
-      baseLower =
+      # Forced through baseLower so a misuse fails on every runtime, not
+      # only where the proton wrapper (the sole consumer) is evaluated.
+      registryLocationsChecked =
+        let
+          bad = builtins.filter (
+            k:
+            builtins.match "[ -~]+" k == null
+            || lib.hasPrefix "\\" k
+            || lib.hasSuffix "\\" k
+            || lib.hasPrefix "HKEY_" (lib.toUpper k)
+            || lib.hasPrefix "HKCU" (lib.toUpper k)
+          ) cfg.registryLocations;
+        in
+        if cfg.registryLocations != [ ] && cfg.runtime != "proton" then
+          throw "strom: ${cfg.name}: registryLocations requires runtime = \"proton\""
+        else if bad != [ ] then
+          throw "strom: ${cfg.name}: registryLocations entries must be printable-ASCII HKCU-relative paths without a hive prefix or edge backslash: ${builtins.toJSON bad}"
+        else
+          cfg.registryLocations;
+      baseLower = builtins.seq registryLocationsChecked (
         if cfg.dataArchive != null then
           lib.throwIfNot (cfg.src == null && cfg.buildScript == "")
             "strom: ${cfg.name}: dataArchive is mutually exclusive with src and buildScript: an out-of-store game's bytes never enter a derivation, so set dataArchive alone"
             "$STROM_GAMEDIR/.strom-data/${dataDirName}"
         else
-          "${cfg._gameData}";
+          "${cfg._gameData}"
+      );
       # Host-side path to the base game data for preHook fragments
       # (copyGlobs): the store path for a built game, the materialized
       # state-dir path for a dataArchive game.
@@ -414,6 +434,31 @@ let
           defaultText = lib.literalMD ''
             `[ ]` for non-proton runtimes; throws for `runtime = "proton"`
             unless set explicitly.
+          '';
+        };
+        registryLocations = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [ "Software\\Matthew Brown\\Hexcells" ];
+          description = ''
+            HKCU registry keys, written relative to HKEY_CURRENT_USER with
+            single backslashes as in regedit ("Software\Vendor\Game"),
+            whose sections in the prefix's user.reg survive prefix wipes
+            (Unity PlayerPrefs and other registry-held settings and
+            saves, which `saveLocations` cannot relocate). Each key covers
+            its subkeys. runtime = "proton" only.
+
+            The sections are kept in
+            $STROM_STATE_HOME/<name>/registry-locations.reg. At launch,
+            before proton starts, a key present in user.reg refreshes the
+            saved copy (the prefix is live state and wins) and a key
+            absent from user.reg, as after a wipe, is restored from the
+            saved copy. After the game exits and wineserver has written
+            user.reg, the saved copy is refreshed again; a killed session
+            skips that step and is caught by the next launch's refresh.
+            Edits are plain file edits of user.reg, never `wine reg`.
+            Keys must be printable ASCII (wine writes other characters as
+            escapes this matcher does not decode).
           '';
         };
         copyGlobs = mkOption {
@@ -877,6 +922,7 @@ let
             config = {
               compatDataPath = "\${STROM_STATE_HOME:-\${HOME:-.}/.strom}/.compatdata/${cfg.name}/0";
               saveLocations = cfg.saveLocations;
+              registryLocations = registryLocationsChecked;
             };
           };
         };

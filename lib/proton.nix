@@ -22,6 +22,10 @@ let
   inherit (lib) mkOption types;
   stub = config.pkgs.callPackage ../pkgs/steamclient-stub { };
   shellEscape = arg: ''"${arg}"'';
+  registryTool = config.pkgs.callPackage ./registry-locations.nix { };
+  userReg = "${config.compatDataPath}/pfx/user.reg";
+  registryState = "$STROM_GAMEDIR/registry-locations.reg";
+  registryArgs = ''"${userReg}" "${registryState}" ${lib.escapeShellArgs config.registryLocations}'';
 in
 {
   _class = "wrapper";
@@ -43,6 +47,15 @@ in
       description = ''
         Paths under drive_c/users/steamuser/ relocated to $STROM_GAMEDIR
         (via symlink) so saves survive wineprefix wipes.
+      '';
+    };
+
+    registryLocations = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      description = ''
+        HKCU registry keys (user.reg) preserved across prefix wipes; see
+        the mkGame option of the same name.
       '';
     };
 
@@ -262,9 +275,36 @@ in
           ln -snf "$__strom_dst" "$__strom_src"
         done
       ''}
+
+      ${lib.optionalString (config.registryLocations != [ ]) ''
+        # Refresh the saved copy from a live prefix (covers sessions
+        # whose post-exit save never ran), then restore keys a wiped
+        # prefix lacks. No wineserver owns the prefix yet.
+        ${registryTool}/bin/strom-registry-locations launch ${registryArgs} || true
+      ''}
     '';
 
-    postHook = "";
+    postHook = lib.optionalString (config.registryLocations != [ ]) ''
+      # wineserver writes user.reg when it exits; wait for it (bounded),
+      # then record the keys. The kill path skips this and is covered by
+      # the launch-time refresh above.
+      for ((__strom_i = 0; __strom_i < 60; __strom_i++)); do
+        __strom_ws=0
+        for __strom_comm in /proc/[0-9]*/comm; do
+          if read -r __strom_name < "$__strom_comm" 2>/dev/null && [ "$__strom_name" = wineserver ]; then
+            __strom_ws=1
+            break
+          fi
+        done
+        [ "$__strom_ws" = 0 ] && break
+        sleep 0.5
+      done
+      if [ "$__strom_ws" = 0 ]; then
+        ${registryTool}/bin/strom-registry-locations save ${registryArgs} || true
+      else
+        echo "strom-registry-locations: wineserver still running after 30s, save deferred to next launch" >&2
+      fi
+    '';
 
     # PROTON_ARGS: word-split runtime knob spliced in just after the
     # proton binary, before `waitforexitandrun`. Ad-hoc umu-launcher
