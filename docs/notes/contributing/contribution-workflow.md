@@ -39,6 +39,16 @@ Push the stage branch (`stage/<game>`) at the same tip so the maintainers receiv
 Treat sync output as noise in both directions.
 Propagation truth is the node log: a line reading that a peer fetched the repo from us.
 
+## Patch refs and revisions (rad 1.9.1)
+
+Pushing a commit to our namespace ref `refs/heads/patches/<id>` records a new revision of that patch, with base master and an empty description.
+A stacked patch updated this way is unstacked, so follow the push with `rad patch update <id> --base <parent head commit>` from the patch worktree.
+A push to that ref whose commit already equals the patch head reports "forced update" and ok but does not move the ref (observed on patch 8bf6056, 2026-12-01).
+Revision heads are permanent: a signed commit once published as a revision head stays reachable from the patch even after later revisions replace it unsigned.
+`--base` must be a commit; given a patch id, rad stores the id verbatim as the revision base.
+In `scripts/contribute.sh`, STACKED_BASES maps each patch to its parent patch and sync passes the parent's current head commit as the base (13ee522).
+Its carried-commit detection matches empty stage markers by subject rather than patch-id, because `git cherry` gives every empty commit the same patch-id (8588d92).
+
 ## Dispatching packaging agents
 
 Verify cited precedent worktrees still exist at dispatch time with `git worktree list` — stage worktrees are removed once their arcs land, and a brief pointing at a vanished precedent costs the agent a detour (stage-gloomwood, 2026-11-11).
