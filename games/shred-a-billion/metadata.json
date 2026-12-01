@@ -1,0 +1,26 @@
+{
+  "android": {
+    "backend": "gamenative",
+    "gamenative": {
+      "containerConfig": {
+        "executablePath": "ShredABillion.exe"
+      }
+    },
+    "schema": 1,
+    "settings": [
+      {
+        "default": false,
+        "help": "Experimental online co-op path: replaces the repack's RUNE single-player emu with the online-fix stack and bridges the host Steam client for its activation. Requires the host Steam client running with Spacewar (appid 480) installed. The row also surfaces on Android, where the fix is untested.",
+        "key": "onlineFix",
+        "kind": "bool",
+        "label": "Online fix"
+      }
+    ]
+  },
+  "appid": 5472080,
+  "cids": [
+    "bafybeiasdwxd54d2hiqnpl7poefagwt275kgt2tr3ml2snn6yxsfqfqz3u"
+  ],
+  "description": "SHRED A BILLION (ImSoTiredStudio 2026 co-op shredding game, Unity IL2CPP via Proton; single-player on the repack's RUNE emu, experimental online fix opt-in)",
+  "runtime": "proton"
+}

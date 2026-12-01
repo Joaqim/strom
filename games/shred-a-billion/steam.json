@@ -1,0 +1,44 @@
+{
+  "developers": [
+    "ImSoTiredStudio"
+  ],
+  "genres": [
+    "Casual",
+    "Indie",
+    "Simulation"
+  ],
+  "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/4584864fda356b4d391b69cc2c0ea73bc286db3d/header.jpg?t=1795992769",
+  "long": "\ud83c\udf6b\ud83c\udf6c Please add the game to your wishlist! \ud83c\udf6c\ud83c\udf6b\n\nAbout the Game\nOne billion dollars. One shredder. You.\nA gigantic bank vault is buried under money up to the ceiling \u2014 mountains of bills and bundles. Your job is simple and glorious: dig through all that wealth and feed it to the shredder. Every bill pays out, every upgrade makes you faster, and the mountain keeps shrinking.\n\nGrab, scoop, suck it up\nStart with your bare hands: grab bills one by one and carry them to the shredder. Then go bigger: a bucket, a shovel and a powerful vacuum that pulls money in a swirling vortex. When your hands get tired, launch drones \u2014 they mine and haul the cash without you.\n\nUpgrades you can't put down\nOver 100 upgrades for your tools, the shredder and your drones\n\nA skill tree with branches for your play style\n\nBoosts, relics and golden banknotes for the long run\n\nNumbers climb from your first dollars to trillions \u2014 and beyond\n\nA secret at the bottom of the vault\nThe vault goes five levels deep. The deeper you dig, the bigger the bills. Shred every last bill, pick up the golden key and open the massive door at the bottom. What's behind it? Find out for yourself.\n\nBetter together\nPlay solo or invite up to three friends to online co-op. Shared progress, one shared mountain of money, voice and text chat \u2014 dig together, argue about who buys the next upgrade, and shred a billion as a team.\n\nFeatures\nA cozy first-person incremental game\n\nExactly one billion banknotes in the vault, counted down to the very last one\n\nOnline co-op for up to 4 players with voice chat\n\nDrone automation \u2014 up to 16 drones dig and haul the cash on their own\n\nFive signature moves: ARMFUL, HEAVE, GROUND POUND, OVERLOAD and RALLY\n\nThe jetpack lifts you out of any pit\n\nCustomize your thief and find hats in buried chests\n\nA Steam leaderboard for the fastest vault clear, solo and in co-op\n\n100 Steam achievements\n\nFully localized into 30 languages",
+  "lutris": "https://lutris.net/games/shred-a-billion/",
+  "name": "SHRED A BILLION",
+  "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/ac0de7cdf6a9aa064000536aba49f7ea014cd44b/ss_ac0de7cdf6a9aa064000536aba49f7ea014cd44b.1920x1080.jpg?t=1795992769",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/66703eecc8a0f6cc927218e0cf6aeb08582c0b15/ss_66703eecc8a0f6cc927218e0cf6aeb08582c0b15.1920x1080.jpg?t=1795992769",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4/ss_6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4.1920x1080.jpg?t=1795992769",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d/ss_fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d.1920x1080.jpg?t=1795992769",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/60c0e14c39dfb0b3640116656291b696b8dc7af1/ss_60c0e14c39dfb0b3640116656291b696b8dc7af1.1920x1080.jpg?t=1795992769",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/2dfab29f2dd023ac844cebc81add63e41e76483d/ss_2dfab29f2dd023ac844cebc81add63e41e76483d.1920x1080.jpg?t=1795992769"
+  ],
+  "short": "SHRED A BILLION is a first-person incremental game about a mountain of money! Grab bills by hand, scoop them with a bucket, level up and feed a billion dollars to the shredder. Only 999,999,999 bills left to go!",
+  "steam_appid": 5472080,
+  "tags": [
+    "Single-player",
+    "Multi-player",
+    "Co-op",
+    "Online Co-op",
+    "Steam Achievements",
+    "Full controller support",
+    "Adjustable Text Size",
+    "Camera Comfort",
+    "Custom Volume Controls",
+    "#category_playable_at_your_own_pace",
+    "Playable without Timed Input",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "Save Anytime",
+    "Stereo Sound",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "year": 2026
+}
