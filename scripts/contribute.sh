@@ -97,6 +97,32 @@ patch_head() {
     rad patch show "$1" | sed -n 's/.*Head *\([0-9a-f]\{40\}\).*/\1/p' | head -n1
 }
 
+# Commits of <tip> that <branch> already carries, by patch-id. git cherry
+# gives every empty commit the same patch-id, so an empty stage marker would
+# count as carried whenever the branch holds any empty commit; empty commits
+# count as carried only when the branch has an empty commit with the same
+# subject.
+carried_commits() {
+    local branch=$1 tip=$2 c
+    local -A empty_subjects=()
+    while read -r c; do
+        if is_empty_commit "$c"; then
+            empty_subjects[$(git log -1 --format=%s "$c")]=1
+        fi
+    done < <(git rev-list "master..${branch}")
+    while read -r marker c; do
+        [ "$marker" = "-" ] || continue
+        if is_empty_commit "$c"; then
+            [ -n "${empty_subjects[$(git log -1 --format=%s "$c")]:-}" ] || continue
+        fi
+        echo "$c"
+    done < <(git cherry "$branch" "$tip")
+}
+
+is_empty_commit() {
+    [ "$(git rev-parse "${1}^{tree}")" = "$(git rev-parse --verify --quiet "${1}^^{tree}")" ]
+}
+
 cmd_preflight() {
     git fetch rad
     git fetch rad master:master
@@ -193,7 +219,7 @@ cmd_sync() {
     local c
     while read -r c; do
         carried[$c]=1
-    done < <(git cherry "$branch" "$tip" | awk '$1 == "-" { print $2 }')
+    done < <(carried_commits "$branch" "$tip")
 
     local missing=()
     while read -r c; do
@@ -223,11 +249,10 @@ cmd_sync() {
         other=${entry#* }
         [ "$other" != "$branch" ] || continue
         git rev-parse --verify --quiet "refs/heads/${other}" >/dev/null 2>&1 || continue
-        while read -r marker c; do
-            [ "$marker" = "-" ] || continue
+        while read -r c; do
             [ -n "${missing_set[$c]:-}" ] || continue
             [ -n "${foreign[$c]:-}" ] || foreign[$c]=$other
-        done < <(git cherry "$other" "$tip")
+        done < <(carried_commits "$other" "$tip")
     done
     if [ "${#foreign[@]}" -gt 0 ]; then
         echo "range ${range} sweeps commits already carried by other tracked patches:" >&2
