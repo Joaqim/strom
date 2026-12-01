@@ -55,12 +55,18 @@ PATCH_BRANCHES=(
 
 # `rad patch update` without --base re-derives the base from the default
 # branch, silently unstacking a stacked patch. Patches listed here get their
-# base re-applied on every sync. Format: "<patch-id> <base-revspec>".
+# base re-applied on every sync. Format: "<patch-id> <parent-patch-id>".
+# The base passed to rad is the parent patch's current head commit, resolved
+# at sync time: rad 1.9.1 stores a patch id given to --base verbatim as the
+# revision base, which is not a commit.
 STACKED_BASES=(
     "501bb2d f5e13f7"
     "87901f4 501bb2d"
     "1c4791e 3f2c2fa"
     "8b027ef f5e13f7"
+    "a60c5cb f5e13f7"
+    "c5b8f1e 94970c0"
+    "a25a34a c5b8f1e"
 )
 
 die() {
@@ -85,6 +91,10 @@ sync       Cherry-pick the commits of <base>..<tip> that the patch branch
            --force-range overrides the foreign-carries guard when the range
            knowingly sweeps commits another tracked patch already carries.
 EOF
+}
+
+patch_head() {
+    rad patch show "$1" | sed -n 's/.*Head *\([0-9a-f]\{40\}\).*/\1/p' | head -n1
 }
 
 cmd_preflight() {
@@ -114,7 +124,7 @@ cmd_preflight() {
     for entry in "${PATCH_BRANCHES[@]}"; do
         id=${entry%% *}
         b=${entry#* }
-        rad_head=$(rad patch show "$id" | sed -n 's/.*Head *\([0-9a-f]\{40\}\).*/\1/p' | head -n1)
+        rad_head=$(patch_head "$id")
         if [ -n "$rad_head" ] && ! git merge-base --is-ancestor "$rad_head" "$b" 2>/dev/null; then
             printf 'WARN   %-28s rad patch %s head %s is not an ancestor of the local tip\n' \
                 "$b" "$id" "${rad_head:0:7}"
@@ -151,12 +161,18 @@ cmd_sync() {
     done
     [ -n "$branch" ] || die "patch ${patch_id} is not in the PATCH_BRANCHES table"
 
-    local base=''
+    local base='' parent=''
     for entry in "${STACKED_BASES[@]}"; do
         if [ "${entry%% *}" = "$patch_id" ]; then
-            base=${entry#* }
+            parent=${entry#* }
         fi
     done
+    if [ -n "$parent" ]; then
+        base=$(patch_head "$parent")
+        [ -n "$base" ] || die "cannot resolve the head of parent patch ${parent}"
+        git cat-file -e "${base}^{commit}" 2>/dev/null ||
+            die "parent patch ${parent} head ${base} is not a local commit (git fetch rad)"
+    fi
 
     local worktree
     worktree=$(git worktree list --porcelain | awk -v b="refs/heads/${branch}" '
@@ -187,7 +203,7 @@ cmd_sync() {
     echo "patch   ${patch_id} (${branch})"
     echo "target  ${worktree}"
     if [ -n "$base" ]; then
-        echo "base    ${base} (stacked, re-applied on update)"
+        echo "base    ${base} (head of parent patch ${parent}, re-applied on update)"
     fi
     if [ "${#missing[@]}" -eq 0 ]; then
         echo "nothing to sync: ${branch} already carries every commit in ${range} (patch-id match)"
