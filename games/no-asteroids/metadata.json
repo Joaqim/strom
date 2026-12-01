@@ -1,0 +1,26 @@
+{
+  "android": {
+    "backend": "gamenative",
+    "gamenative": {
+      "containerConfig": {
+        "executablePath": "No Asteroids.exe"
+      }
+    },
+    "schema": 1,
+    "settings": [
+      {
+        "default": false,
+        "help": "Experimental online-multiplayer path: replaces the repack's RUNE single-player emu with the UnionCrax online fix and bridges the host Steam client for it. Requires the host Steam client running with Spacewar (appid 480) installed. Untested online.",
+        "key": "onlineFix",
+        "kind": "bool",
+        "label": "Online fix"
+      }
+    ]
+  },
+  "appid": 5527800,
+  "cids": [
+    "bafybeib6ybo7ooxikjykyc4dqkw6m4cvu5lrd7zumccpsj7xaro6nx4jpq"
+  ],
+  "description": "No Asteroids (Unruled Games 2026 co-op asteroid-mining game, dig a 5,000,000 m3 asteroid apart before it hits Earth, Electron 43 via Proton; single-player on the repack's RUNE emu, experimental UnionCrax online fix opt-in)",
+  "runtime": "proton"
+}
