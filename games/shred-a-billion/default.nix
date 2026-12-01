@@ -136,11 +136,11 @@ self.lib.mkGame { inherit lib pkgs; } {
   # product "SHRED A BILLION"); observed created in the prefix on first
   # boot (Player.log, legacy_migration.txt, save.timelapse) during the
   # headless smoke. Settings are Unity PlayerPrefs in the prefix
-  # registry (HKCU\Software\LightTriadGames\SHRED A BILLION in
-  # user.reg), which no relocation here covers. With onlineFix on,
+  # registry, kept by registryLocations below. With onlineFix on,
   # union-crax LocalSaves writes uco_cloud/ and steam_appid.txt at the
   # game root, persisted by the overlay upper.
   saveLocations = [ "AppData/LocalLow/LightTriadGames/SHRED A BILLION" ];
+  registryLocations = [ "Software\\LightTriadGames\\SHRED A BILLION" ];
 
   # RUNE Steam-Cloud emulation and the in-tree steam_emu.ini, relocated
   # to the state dir exactly as potato-please does (saveLocations is
