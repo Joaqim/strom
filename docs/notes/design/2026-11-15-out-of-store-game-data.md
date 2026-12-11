@@ -117,7 +117,9 @@ Games are auto-discovered (`builtins.readDir ./games` in the flake's `legacyPack
 Upstream master has no `dataArchive`, so the patch carries the game in the established `fetchIpfs` form, and this mode applies as a fork-develop local layer:
 
 - The upstream-form game file (fetchIpfs FOD plus buildScript) is the unit cherry-picked onto the clean base; it is never contaminated by local-mode content.
-- The dataArchive lib extension and a per-game switch commit (src mechanism swap only) live on the fork's develop and are never cherry-picked.
+- The per-game switch commits (src mechanism swap only) live on the fork's develop and are never cherry-picked.
+- The dataArchive lib extension was originally develop-only too; on 2026-12-11 it went upstream as its own patch (eb32ebb: `da643dc` plus `37646cf` with the `fc788a6` checks-block fix folded in, without the bodycam-onlinefix check), because the registryLocations patch (1a80db9) stacks on it.
+Game patches still carry the upstream `fetchIpfs` form.
 - The pipeline's trees-converge check is deliberately relaxed for these two game files: convergence is expected modulo exactly the switch commits, provable by a diff that shows only the src-mechanism change.
 - Patch-form verification stays eval-level: the patch's FOD hash equals the curated zip's sha256 that the local materializer already extracted and verified byte-for-byte at runtime, so a worktree build of the upstream form re-verifies almost nothing — and it would transiently pull the full zip plus extracted tree into this host's store, recreating the exposure and the 150 GB growth for the lifetime of the worktree result.
 A full worktree build remains available as an operator opt-in when disk headroom allows.
