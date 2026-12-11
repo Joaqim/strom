@@ -51,6 +51,8 @@ PATCH_BRANCHES=(
     "a25a34a patch-bodycam-onlinefix"
     "8964117 patch-potato-please"
     "d61852e patch-thank-goodness-youre-here"
+    "eb32ebb patch-data-archive"
+    "1a80db9 patch-registry-locations"
 )
 
 # `rad patch update` without --base re-derives the base from the default
@@ -67,6 +69,7 @@ STACKED_BASES=(
     "a60c5cb f5e13f7"
     "c5b8f1e 94970c0"
     "a25a34a c5b8f1e"
+    "1a80db9 eb32ebb"
 )
 
 die() {
