@@ -1,0 +1,17 @@
+{
+  "android": {
+    "backend": "gamenative",
+    "gamenative": {
+      "containerConfig": {
+        "executablePath": "TowersOfBabble.exe"
+      }
+    },
+    "schema": 1
+  },
+  "appid": 4984400,
+  "cids": [
+    "bafybeihtkfci7hlvu2dcd2znxaylh7wdc2cw3zdx7v2wrudsjhmotwb5mm"
+  ],
+  "description": "Towers of Babble (Everybody House Games 2026 single-player word tower-defense game, Unity 6 Mono via Proton; GSE Steam emu)",
+  "runtime": "proton"
+}

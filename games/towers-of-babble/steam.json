@@ -1,0 +1,33 @@
+{
+  "developers": [
+    "Everybody House Games"
+  ],
+  "genres": [
+    "Strategy"
+  ],
+  "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/9f2019f0d1bd42e9e5a17e93b3a5ec119f874f87/header.jpg?t=1794347976",
+  "long": "Words and Towers\n\nTowers of Babble mixes classic word game gameplay with tower defense. Spell words to make buildings. Every noun becomes a building you can place on the map. Build harvesters to collect resources and towers to fight off waves of relentless enemies. Every building has unique stats and abilities that are determined by the word that created it. AXE harvests wood, FORT is a strong tower with extra health and armor, and DOCTOR is a weak tower with an aura that heals nearby buildings. Adjectives and verbs create special mods that can be attached to buildings to boost their stats and give them additional abilities.\n\nFight for Glory\n\nIn addition to creating buildings, every noun is also a unique level with procedurally-generated features. The bigger the word, the harder the level. When you clear a level you add that word to your personal collection, and you can add that building to your starting inventory for all future levels. If you're the first player to clear a level, your name gets permanently inscribed on it. If you have the high score on a level, then you get a special bonus to the stats of the building it generates.\n\nMassively Co-op\n\nThe game has over 120,000 levels organized into 8 tiers of difficulty. In addition to competing for first clears and high scores, players are also working together to try to clear every level. As Librarians in the vast and mysterious Library of Babble, our collective mission is to recover all of the words cast into the void by an angry god and reassemble the linguistic architecture that will let us reach heaven. As you clear levels you will ascend the ranks of this cryptic order, gaining knowledge and power. Higher levels introduce tougher enemies and complex, puzzle-like challenges which can only be defeated by exploiting the game's deeply combinatory stat-boosting system and mastering its multi-layered mechanics.\n\nForbidden Knowledge\nWhat will happen if the Librarians of Babble are able to recover all the words and rebuild the structure that connects the void to the stars? Join the order, play Towers of Babble, and see for yourself.",
+  "lutris": "https://lutris.net/games/towers-of-babble/",
+  "name": "Towers of Babble",
+  "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/ecad6b24b6896e617c51d23a26fce88516cf0c99/ss_ecad6b24b6896e617c51d23a26fce88516cf0c99.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/b77f03eee89dc611b2b14c8fb60799d8a0378c29/ss_b77f03eee89dc611b2b14c8fb60799d8a0378c29.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/b0353f927b4f0557240748835ecac44727c11199/ss_b0353f927b4f0557240748835ecac44727c11199.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/64091f6db8988101e39cf696e49c4c12851f0800/ss_64091f6db8988101e39cf696e49c4c12851f0800.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/19f238f8e8629c816d17faa4d62650390bae9dd0/ss_19f238f8e8629c816d17faa4d62650390bae9dd0.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/29f7899dee4fc2b750b91222272be5cca5ad5c34/ss_29f7899dee4fc2b750b91222272be5cca5ad5c34.1920x1080.jpg?t=1794347976",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984400/836440dbdd3a7a92687ec35c9d16e8146a531f7a/ss_836440dbdd3a7a92687ec35c9d16e8146a531f7a.1920x1080.jpg?t=1794347976"
+  ],
+  "short": "Word Game Tower Defense. Spell AXE to harvest wood. Spell FORT to make an armored tower. Every word you spell becomes a tower with unique stats and powers. Every word is also a unique level with procedural challenges. 121,683 levels. Together we must clear them all to reach paradise.",
+  "steam_appid": 4984400,
+  "tags": [
+    "Single-player",
+    "Steam Achievements",
+    "Custom Volume Controls",
+    "#category_playable_at_your_own_pace",
+    "Playable without Timed Input",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "year": 2026
+}
