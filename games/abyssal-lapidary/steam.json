@@ -1,0 +1,41 @@
+{
+  "developers": [
+    "Light Worm"
+  ],
+  "genres": [
+    "Indie",
+    "RPG",
+    "Simulation"
+  ],
+  "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/29a4f4719ab13747f5db9105eadf43fa60b285bc/header.jpg?t=1797836689",
+  "long": "Official Launch: 10 December\nAbyssal Lapidary launches on 10 December at a discounted price of $15.83. The demo will no longer be available from 9 December, and you can carry over your demo save data to the full game!\nIf you encounter any bugs, run into issues, or have feedback you\u2019d like to share, we\u2019d love to hear from you. Please feel free to join our official Discord.\nWe\u2019ll also be sharing future updates, announcements, and playtest information through our community channels, so stay tuned!\n\nAbout the Game\nBeneath the underground city of Fathomholm, the stones are alive.\nInherit the declining Vermilion House and work as a lapidary in a Victorian world of strange minerals, forgotten memories, and abyssal horrors. Appraise raw ore, cut precise facets, and craft exquisite jewellery while uncovering the secrets buried deep beneath the city.\nSome stones are worth a fortune.\n\nOthers stare back.\n\nMaster the Craft\nExamine raw ore, strip away waste rock, and transform it into precious gemstones.\nEvery mineral behaves differently. Every cut matters.\n\nCraft for Strange Clients\nSet polished gems into jewellery for the mysterious citizens of Fathomholm.\nThe higher your reputation climbs, the stranger your clients become.\n\nTouch the Abyss\nCertain minerals should never have been unearthed.\nCrimson veins pulse beneath the stone. Impossible flowers bloom from solid rock. Some ores seem to breathe beneath your tools.\nAs your Perception rises, the hallucinations grow more vivid.\nShapes begin appearing inside the stone.\nWhispers echo through empty rooms.\nSomething waits within the dark.\n\nExplore Vermilion House\nHidden passages, sealed chambers, forgotten ledgers, and a room that beats like a living heart...\nPiece together the truth behind Vermilion House and the crime buried within its walls.\nThe deeper you carve, the more the abyss reveals.",
+  "lutris": "https://lutris.net/games/abyssal-lapidary/",
+  "name": "Abyssal Lapidary",
+  "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/a7e43b11743b6da9ec901dcb9795ab317e204bbb/ss_a7e43b11743b6da9ec901dcb9795ab317e204bbb.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/384c5a1faca7ebad9388074a0da5c9140181f0cf/ss_384c5a1faca7ebad9388074a0da5c9140181f0cf.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/7607f38e2cf250476ebe29f122c484a11fe464d8/ss_7607f38e2cf250476ebe29f122c484a11fe464d8.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/5b888df2ae6bffd3ff44a3b67fa1a278af406c4d/ss_5b888df2ae6bffd3ff44a3b67fa1a278af406c4d.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/eacbc046c638a76ba085207fd49827749242fe86/ss_eacbc046c638a76ba085207fd49827749242fe86.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/e57d0db2d04f9570292e999b29e80f1de1cd2eb8/ss_e57d0db2d04f9570292e999b29e80f1de1cd2eb8.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/7961c94b1262ca23c16e31be56bdd3b66d6aed78/ss_7961c94b1262ca23c16e31be56bdd3b66d6aed78.1920x1080.jpg?t=1797836689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/19c700e415dc0b3802ca74c1e380130b666870be/ss_19c700e415dc0b3802ca74c1e380130b666870be.1920x1080.jpg?t=1797836689"
+  ],
+  "short": "A gothic management sim set in a Victorian-inspired underground metropolis. Appraise raw ores, cut exquisite gems, and craft unique jewellery for strange clients. Some stones are worth a fortune. Others stare back.",
+  "steam_appid": 3797790,
+  "tags": [
+    "Single-player",
+    "Steam Achievements",
+    "Steam Workshop",
+    "Camera Comfort",
+    "Color Alternatives",
+    "Custom Volume Controls",
+    "Playable without Timed Input",
+    "Save Anytime",
+    "Stereo Sound",
+    "Surround Sound",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "year": 2026
+}
