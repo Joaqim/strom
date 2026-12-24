@@ -100,12 +100,15 @@ self.lib.mkGame { inherit lib pkgs; } {
 
   executable = "GCMC/Binaries/Win64/GCMC-Win64-Shipping.exe";
 
-  # UE %LOCALAPPDATA% project dir (the GCMC/Saved + Config + Logs
-  # expectation for a shipped UE game); provisional until the
-  # headless boot ladder observes the real write set and the stage
-  # commit finalizes it (bodycam keeps only
-  # AppData/Local/<Project>/Saved).
-  saveLocations = [ "AppData/Local/GCMC" ];
+  # UE5 writes saves and settings under %LOCALAPPDATA%\GCMC\Saved
+  # (drive_c/users/steamuser/AppData/Local/GCMC/Saved); the headless
+  # boot ladder observed every game write inside Saved (Config/
+  # Windows GameUserSettings.ini + UserSettings.ini, analytics
+  # counters + ga.sqlite3, CrashReportClient config, Logs) and
+  # nothing beside it. The engine-level AppData/Local/UnrealEngine/
+  # 5.7/.../Manifest.ini is version bookkeeping, not game state, and
+  # stays out (bodycam precedent).
+  saveLocations = [ "AppData/Local/GCMC/Saved" ];
 
   # The RUNE emu keeps its Steam-Cloud emulation (per steam_emu.ini:
   # %SystemDrive%\Users\Public\Documents\Steam\RUNE\3797790) at
