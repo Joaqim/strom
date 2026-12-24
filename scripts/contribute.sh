@@ -51,6 +51,7 @@ PATCH_BRANCHES=(
     "a25a34a patch-bodycam-onlinefix"
     "8964117 patch-potato-please"
     "d61852e patch-thank-goodness-youre-here"
+    "2dae682 patch-abyssal-lapidary"
     "eb32ebb patch-data-archive"
     "1a80db9 patch-registry-locations"
 )
