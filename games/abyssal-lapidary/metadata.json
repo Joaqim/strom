@@ -1,0 +1,17 @@
+{
+  "android": {
+    "backend": "gamenative",
+    "gamenative": {
+      "containerConfig": {
+        "executablePath": "GCMC/Binaries/Win64/GCMC-Win64-Shipping.exe"
+      }
+    },
+    "schema": 1
+  },
+  "appid": 3797790,
+  "cids": [
+    "bafybeibasj3zme5rjhv67lxtabe66u4f3kvrzzy6vmidsdu6szazk7nrie"
+  ],
+  "description": "Abyssal Lapidary (Light Worm 2026 gothic gem-cutting management sim, appraise raw ores, cut exquisite gems and craft jewelry for strange clients in a Victorian-inspired underground metropolis, UE 5.7.4 via Proton; RUNE Steam emu)",
+  "runtime": "proton"
+}
